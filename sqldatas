@@ -1,0 +1,218 @@
+Select *
+from INFORMATION_SCHEMA.TABLES
+where TABLE_TYPE = 'BASE TABLE'
+
+Select *
+from dbo.maven_fuzzy_factory_data_dictionary
+
+Select Count(*)
+from dbo.maven_fuzzy_factory_data_dictionary
+
+Select *
+from fuzzy_factory_orders
+
+Select *
+from fuzzy_factory_website_pageviews
+
+Select *
+from fuzzy_factory_website_sessions
+
+Select Count(*)
+from dbo.fuzzy_factory_website_sessions
+
+Select Count(*)
+from dbo.fuzzy_factory_website_pageviews
+
+Select  Count(*)
+from dbo.fuzzy_factory_orders
+
+Select Count(website_session_id)
+from dbo.fuzzy_factory_website_sessions
+
+Select Count(website_pageview_id)
+from dbo.fuzzy_factory_website_pageviews
+
+Select  count(order_id)
+from dbo.fuzzy_factory_orders
+
+select pageview_url,
+    count(distinct website_session_id) as total_sessions
+from dbo.fuzzy_factory_website_pageviews
+group by pageview_url
+order by total_sessions desc
+
+select count(distinct website_session_id)
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url = '/cart'
+
+select count(distinct website_session_id)
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url = '/shipping'
+
+select count(distinct website_session_id)
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url like 'billing%'
+group by pageview_url
+
+Select *
+from INFORMATION_SCHEMA.TABLES
+where TABLE_TYPE = 'BASE TABLE'
+
+Select *
+from dbo.maven_fuzzy_factory_data_dictionary
+
+Select Count(*)
+from dbo.maven_fuzzy_factory_data_dictionary
+
+Select *
+from fuzzy_factory_orders
+
+Select *
+from fuzzy_factory_website_pageviews
+
+Select *
+from fuzzy_factory_website_sessions
+
+Select Count(*)
+from dbo.fuzzy_factory_website_sessions
+
+Select Count(*)
+from dbo.fuzzy_factory_website_pageviews
+
+Select  Count(*)
+from dbo.fuzzy_factory_orders
+
+Select Count(website_session_id)
+from dbo.fuzzy_factory_website_sessions
+
+Select Count(website_pageview_id)
+from dbo.fuzzy_factory_website_pageviews
+
+Select  count(order_id)
+from dbo.fuzzy_factory_orders
+
+select pageview_url,
+    count(distinct website_session_id) as total_sessions
+from dbo.fuzzy_factory_website_pageviews
+group by pageview_url
+order by total_sessions desc
+
+select count(distinct website_session_id)
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url = '/cart'
+
+select count(distinct website_session_id)
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url = '/shipping'
+
+select count(distinct website_session_id)
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url like 'billing%'
+group by pageview_url
+
+Select *
+from INFORMATION_SCHEMA.TABLES
+where TABLE_TYPE = 'BASE TABLE'
+
+Select *
+from dbo.maven_fuzzy_factory_data_dictionary
+
+Select Count(*)
+from dbo.maven_fuzzy_factory_data_dictionary
+
+Select *
+from fuzzy_factory_orders
+
+Select *
+from fuzzy_factory_website_pageviews
+
+Select *
+from fuzzy_factory_website_sessions
+
+Select Count(*)
+from dbo.fuzzy_factory_website_sessions
+
+Select Count(*)
+from dbo.fuzzy_factory_website_pageviews
+
+Select  Count(*)
+from dbo.fuzzy_factory_orders
+
+Select Count(website_session_id)
+from dbo.fuzzy_factory_website_sessions
+
+Select Count(website_pageview_id)
+from dbo.fuzzy_factory_website_pageviews
+
+Select  count(order_id)
+from dbo.fuzzy_factory_orders
+
+select pageview_url,
+    count(distinct website_session_id) as total_sessions
+from dbo.fuzzy_factory_website_pageviews
+group by pageview_url
+order by total_sessions desc
+
+select count(distinct website_session_id)
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url = '/cart'
+
+select count(distinct website_session_id)
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url = '/shipping'
+
+
+select count(distinct website_session_id)
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url = '/thank-you-for-your-order'
+
+select dbo.fuzzy_factory_website_pageviews.pageview_url, count(distinct dbo.fuzzy_factory_website_pageviews.website_session_id) as billing,
+count(distinct dbo.fuzzy_factory_orders.order_id)as orders_complete
+from dbo.fuzzy_factory_website_pageviews
+left join dbo.fuzzy_factory_orders
+on dbo.fuzzy_factory_website_pageviews.website_session_id = dbo.fuzzy_factory_orders.website_session_id
+where dbo.fuzzy_factory_website_pageviews.pageview_url like '%billing%'
+group by dbo.fuzzy_factory_website_pageviews.pageview_url
+
+select pageview_url, count(distinct website_session_id) as total_sessions
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url in ('/cart', '/shipping', '/thank-you-for-your-order')
+group by pageview_url
+order by total_sessions desc
+
+select count(distinct dbo.fuzzy_factory_website_pageviews.website_session_id) as cart_shipping_total
+from dbo.fuzzy_factory_website_pageviews
+where dbo.fuzzy_factory_website_pageviews.pageview_url ='/cart '
+and dbo.fuzzy_factory_website_pageviews.website_session_id in (
+    select website_session_id
+    from dbo.fuzzy_factory_website_pageviews
+    where pageview_url = '/shipping'
+)
+
+select 100.0 * (94953- 64484) / 94953 as cart_shipping_percentage_drop_off
+
+select count(distinct website_session_id)
+as shipping_billing_total
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url = '/shipping'
+and website_session_id in (
+    select website_session_id
+    from dbo.fuzzy_factory_website_pageviews
+    where pageview_url = '/billing-2'
+)
+
+select 100.0 * (64484 - 43012) / 64484 as shipping_billing_percentage_drop_off
+
+select count(distinct website_session_id)
+as shipping_billing_total
+from dbo.fuzzy_factory_website_pageviews
+where pageview_url = '/shipping'
+and website_session_id in (
+    select website_session_id
+    from dbo.fuzzy_factory_website_pageviews
+    where pageview_url = '/billing'
+)
+
+select 100.0 * (64484 - 3617) / 64484 as shipping_billing_percentage_drop_off
+
+select 100.0 * 32313 / 94953 as user_checkout_coversion_rate
